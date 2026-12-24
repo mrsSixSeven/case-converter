@@ -1,0 +1,83 @@
+{
+  "name": "case-converter",
+  "displayName": "Case Converter",
+  "description": "Text case converter for Visual Studio Code",
+  "version": "1.0.0",
+  "publisher": "mrsSixSeven",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "caseConverter.camelCase",
+        "title": "Convert to camelCase"
+      },
+      {
+        "command": "caseConverter.pascalCase",
+        "title": "Convert to PascalCase"
+      },
+      {
+        "command": "caseConverter.snakeCase",
+        "title": "Convert to snake_case"
+      },
+      {
+        "command": "caseConverter.upperSnakeCase",
+        "title": "Convert to UPPER_SNAKE_CASE"
+      },
+      {
+        "command": "caseConverter.kebabCase",
+        "title": "Convert to kebab-case"
+      },
+      {
+        "command": "caseConverter.lowerCase",
+        "title": "Convert to lowercase"
+      },
+      {
+        "command": "caseConverter.upperCase",
+        "title": "Convert to UPPERCASE"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "caseConverter.menu",
+        "label": "Case Converter"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "caseConverter.menu",
+          "when": "editorHasSelection"
+        }
+      ],
+      "caseConverter.menu": [
+        {
+          "command": "caseConverter.camelCase"
+        },
+        {
+          "command": "caseConverter.pascalCase"
+        },
+        {
+          "command": "caseConverter.snakeCase"
+        },
+        {
+          "command": "caseConverter.upperSnakeCase"
+        },
+        {
+          "command": "caseConverter.kebabCase"
+        },
+        {
+          "command": "caseConverter.lowerCase"
+        },
+        {
+          "command": "caseConverter.upperCase"
+        }
+      ]
+    }
+  }
+}
